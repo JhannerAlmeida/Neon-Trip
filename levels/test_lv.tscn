@@ -1,0 +1,65 @@
+[gd_scene format=3 uid="uid://rckfy4au87c8"]
+
+[ext_resource type="Texture2D" uid="uid://bgspkciudfoib" path="res://textures/ground_1.png" id="1_nk2jm"]
+[ext_resource type="PackedScene" uid="uid://fp8mxg0v3ao0" path="res://player/player_controller.tscn" id="2_n8qfj"]
+
+[sub_resource type="ProceduralSkyMaterial" id="ProceduralSkyMaterial_h7tas"]
+
+[sub_resource type="Sky" id="Sky_frv6l"]
+sky_material = SubResource("ProceduralSkyMaterial_h7tas")
+
+[sub_resource type="Environment" id="Environment_17whd"]
+background_mode = 2
+sky = SubResource("Sky_frv6l")
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_frv6l"]
+albedo_texture = ExtResource("1_nk2jm")
+uv1_scale = Vector3(64, 64, 64)
+texture_filter = 0
+
+[sub_resource type="BoxMesh" id="BoxMesh_17whd"]
+material = SubResource("StandardMaterial3D_frv6l")
+size = Vector3(1000, 0.5, 1000)
+
+[sub_resource type="ConvexPolygonShape3D" id="ConvexPolygonShape3D_n0s2a"]
+points = PackedVector3Array(-500, -0.25, -500, -500, 0.25, -500, 500, -0.25, -500, -500, -0.25, 500, -500, 0.25, 500, 500, 0.25, -500, 500, -0.25, 500, 500, 0.25, 500)
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_h7tas"]
+albedo_color = Color(0, 0, 0, 1)
+
+[sub_resource type="BoxMesh" id="BoxMesh_frv6l"]
+material = SubResource("StandardMaterial3D_h7tas")
+
+[sub_resource type="ConvexPolygonShape3D" id="ConvexPolygonShape3D_nk2jm"]
+points = PackedVector3Array(0.5, 0.5, 0.5, 0.5, 0.5, -0.5, -0.5, 0.5, 0.5, 0.5, -0.5, 0.5, 0.5, -0.5, -0.5, -0.5, 0.5, -0.5, -0.5, -0.5, 0.5, -0.5, -0.5, -0.5)
+
+[node name="test_lv" type="Node3D" unique_id=109420842]
+
+[node name="WorldEnvironment" type="WorldEnvironment" parent="." unique_id=2126891357]
+environment = SubResource("Environment_17whd")
+
+[node name="PlayerController" parent="." unique_id=1436644269 instance=ExtResource("2_n8qfj")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.2662342, 0)
+
+[node name="DirectionalLight3D" type="DirectionalLight3D" parent="." unique_id=1870640677]
+transform = Transform3D(1, 0, 0, 0, -0.46873483, 0.8833389, 0, -0.8833389, -0.46873483, 0, 5.1185513, 0)
+shadow_enabled = true
+
+[node name="Ground" type="MeshInstance3D" parent="." unique_id=2124284989]
+mesh = SubResource("BoxMesh_17whd")
+
+[node name="StaticBody3D" type="StaticBody3D" parent="Ground" unique_id=321154308]
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Ground/StaticBody3D" unique_id=178918815]
+visible = false
+shape = SubResource("ConvexPolygonShape3D_n0s2a")
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="." unique_id=1181113172]
+transform = Transform3D(7.2490487, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.6860588, -5.420552)
+mesh = SubResource("BoxMesh_frv6l")
+
+[node name="StaticBody3D" type="StaticBody3D" parent="MeshInstance3D" unique_id=1526073196]
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="MeshInstance3D/StaticBody3D" unique_id=1993926194]
+visible = false
+shape = SubResource("ConvexPolygonShape3D_nk2jm")

@@ -1,0 +1,4 @@
+res://scripts/player/player_controller.gd
+res://levels/test_lv.tscn
+res://player/player_controller.tscn
+res://scripts/player/mouse_capture.gd
