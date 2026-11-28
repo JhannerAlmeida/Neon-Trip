@@ -2,6 +2,9 @@
 
 [ext_resource type="Texture2D" uid="uid://bgspkciudfoib" path="res://textures/ground_1.png" id="1_nk2jm"]
 [ext_resource type="PackedScene" uid="uid://fp8mxg0v3ao0" path="res://player/player_controller.tscn" id="2_n8qfj"]
+[ext_resource type="PackedScene" uid="uid://cj7ivqigyaaap" path="res://scenes/tree.tscn" id="3_n8qfj"]
+[ext_resource type="PackedScene" uid="uid://c5a3wwdxjx2fh" path="res://scenes/table.tscn" id="4_n0s2a"]
+[ext_resource type="PackedScene" uid="uid://dmmcwdg25yeit" path="res://scenes/pc.tscn" id="6_7rjs8"]
 
 [sub_resource type="ProceduralSkyMaterial" id="ProceduralSkyMaterial_h7tas"]
 
@@ -40,9 +43,10 @@ environment = SubResource("Environment_17whd")
 
 [node name="PlayerController" parent="." unique_id=1436644269 instance=ExtResource("2_n8qfj")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.2662342, 0)
+speed = 18.0
 
 [node name="DirectionalLight3D" type="DirectionalLight3D" parent="." unique_id=1870640677]
-transform = Transform3D(1, 0, 0, 0, -0.46873483, 0.8833389, 0, -0.8833389, -0.46873483, 0, 5.1185513, 0)
+transform = Transform3D(0.74758154, 0.58668727, 0.31131962, 0, -0.46873483, 0.8833389, 0.66417, -0.6603679, -0.3504175, 0, 25.922276, 0)
 shadow_enabled = true
 
 [node name="Ground" type="MeshInstance3D" parent="." unique_id=2124284989]
@@ -63,3 +67,12 @@ mesh = SubResource("BoxMesh_frv6l")
 [node name="CollisionShape3D" type="CollisionShape3D" parent="MeshInstance3D/StaticBody3D" unique_id=1993926194]
 visible = false
 shape = SubResource("ConvexPolygonShape3D_nk2jm")
+
+[node name="tree" parent="." unique_id=1441144904 instance=ExtResource("3_n8qfj")]
+transform = Transform3D(1.2364763, 0, 0.84919155, 0, 1.5, 0, -0.84919155, 0, 1.2364763, 6.0377216, 0.66359985, -3.1481557)
+
+[node name="table" parent="." unique_id=20178670 instance=ExtResource("4_n0s2a")]
+transform = Transform3D(0.41407958, 0, -0.28024653, 0, 0.5, 0, 0.28024653, 0, 0.41407958, 3.8213139, 0.43173122, 3.548234)
+
+[node name="pc2" parent="table" unique_id=2062134545 instance=ExtResource("6_7rjs8")]
+transform = Transform3D(-0.5, 0, 2.9802322e-08, 0, 0.5, 0, -2.9802322e-08, 0, -0.5, 0, 1.4135561, 0)

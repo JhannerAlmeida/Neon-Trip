@@ -1,4 +1,5 @@
+RigidBody3D
+Node3D
 MeshInstance3D
 DirectionalLight3D
 WorldEnvironment
-Node3D

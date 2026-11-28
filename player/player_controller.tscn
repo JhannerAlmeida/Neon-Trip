@@ -13,9 +13,7 @@ script = ExtResource("1_0bljt")
 camera = NodePath("CameraController/Camera3D")
 camera_pivot = NodePath("CameraController")
 mouse = NodePath("Mouse_componet")
-speed = 128.0
-acceleration = 64.0
-deceleration = 128.0
+speed = 22.0
 
 [node name="MeshInstance3D" type="MeshInstance3D" parent="." unique_id=264126951]
 cast_shadow = 0

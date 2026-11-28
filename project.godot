@@ -20,6 +20,10 @@ config/icon="res://textures/icon.svg"
 window/stretch/mode="canvas_items"
 window/stretch/aspect="expand"
 
+[editor_plugins]
+
+enabled=PackedStringArray("res://addons/godot_state_charts/plugin.cfg", "res://addons/schematic/plugin.cfg")
+
 [filesystem]
 
 import/blender/enabled=false
@@ -59,3 +63,4 @@ jump={
 [rendering]
 
 rendering_device/driver.windows="d3d12"
+anti_aliasing/quality/msaa_3d=1

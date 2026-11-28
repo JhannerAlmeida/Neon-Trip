@@ -7,9 +7,9 @@ extends CharacterBody3D
 @export var mouse: MouseCaptureComponent
 
 @export_category("Movement Settings")
-@export var speed: float = 12.0
-@export var acceleration: float = 10.0 * 100
-@export var deceleration: float = 10.0
+@export var speed: float = 22.0
+@export var acceleration: float = 512.0
+@export var deceleration: float = 512.0
 @export var jump_velocity: float = 4.5
 
 @export_category("Look & Sway Settings")
@@ -19,10 +19,25 @@ extends CharacterBody3D
 @export var look_sway_roll_deg: float = 1.5
 @export var sway_speed: float = 8.0
 
+@export_category("Head Bob Settings")
+@export var bob_enabled: bool = true
+@export var bob_frequency: float = 10.0
+@export var bob_vertical_amp: float = 0.04
+@export var bob_horizontal_amp: float = 0.025
+@export var bob_reset_speed: float = 10.0
+
+var _bob_time: float = 0.0
+var _camera_base_pos: Vector3 = Vector3.ZERO
+var _has_camera_base_pos: bool = false
+
 var _input_dir: Vector2 = Vector2.ZERO
 var _pitch: float = 0.0
 var _sway_roll: float = 0.0
 
+func _ready() -> void:
+	if camera != null:
+		_camera_base_pos = camera.position
+		_has_camera_base_pos = true
 
 func _physics_process(delta: float) -> void:
 	if not is_on_floor():
@@ -93,6 +108,29 @@ func _apply_camera_sway(delta: float, look_delta: Vector2) -> void:
 
 	_sway_roll = lerp(_sway_roll, desired_roll, clamp(sway_speed * delta, 0.0, 1.0))
 	sway_target.rotation.z = _sway_roll
+
+func _apply_head_bob(delta: float) -> void:
+	if camera == null:
+		return
+
+	if not _has_camera_base_pos:
+		_camera_base_pos = camera.position
+		_has_camera_base_pos = true
+
+	var horiz_speed := Vector2(velocity.x, velocity.z).length()
+	var is_moving_on_floor := bob_enabled and is_on_floor() and horiz_speed > 0.1
+
+	var target_offset := Vector3.ZERO
+	if is_moving_on_floor:
+		var speed_factor: float = clamp(horiz_speed / max(speed, 0.1), 0.2, 1.5)
+		_bob_time += delta * bob_frequency * speed_factor
+		target_offset.x = cos(_bob_time * 0.5) * bob_horizontal_amp
+		target_offset.y = abs(sin(_bob_time)) * bob_vertical_amp
+	else:
+		_bob_time = 0.0
+
+	var desired_pos: Vector3 = _camera_base_pos + target_offset
+	camera.position = camera.position.lerp(desired_pos, clamp(bob_reset_speed * delta, 0.0, 1.0))
 
 func update_rotation(rotation_input: Vector3) -> void:
 	global_transform.basis = Basis.from_euler(Vector3(0.0, rotation_input.y, 0.0))

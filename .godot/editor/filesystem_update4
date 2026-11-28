@@ -1,4 +1,6 @@
-res://scripts/player/player_controller.gd
 res://levels/test_lv.tscn
-res://player/player_controller.tscn
-res://scripts/player/mouse_capture.gd
+res://addons/schematic/editor/sc_widgets.gd
+res://scenes/table.tscn
+res://scenes/tree.tscn
+res://scenes/pc.tscn
+res://scenes/monitor.tscn
