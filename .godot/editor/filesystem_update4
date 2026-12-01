@@ -1,6 +1,5 @@
-res://levels/test_lv.tscn
 res://addons/schematic/editor/sc_widgets.gd
-res://scenes/table.tscn
-res://scenes/tree.tscn
-res://scenes/pc.tscn
-res://scenes/monitor.tscn
+res://player/weapon_manager/weapon_manager.gd
+res://player/weapon_manager/weapon_manager.tscn
+res://player/player_controller.tscn
+res://player/weapon_manager/weapon_resource.gd

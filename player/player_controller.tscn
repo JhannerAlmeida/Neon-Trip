@@ -3,6 +3,7 @@
 [ext_resource type="Script" uid="uid://lxyr6mab2hi4" path="res://scripts/player/player_controller.gd" id="1_0bljt"]
 [ext_resource type="Script" uid="uid://cq07q5exn3jf3" path="res://scripts/player/camera_controller.gd" id="1_c05ql"]
 [ext_resource type="Script" uid="uid://bjawjl5ho5kfu" path="res://scripts/player/mouse_capture.gd" id="2_0bljt"]
+[ext_resource type="PackedScene" uid="uid://cv7lcv7oo0845" path="res://player/weapon_manager/weapon_manager.tscn" id="4_wovy8"]
 
 [sub_resource type="CapsuleMesh" id="CapsuleMesh_17whd"]
 
@@ -13,7 +14,6 @@ script = ExtResource("1_0bljt")
 camera = NodePath("CameraController/Camera3D")
 camera_pivot = NodePath("CameraController")
 mouse = NodePath("Mouse_componet")
-speed = 22.0
 
 [node name="MeshInstance3D" type="MeshInstance3D" parent="." unique_id=264126951]
 cast_shadow = 0
@@ -30,6 +30,17 @@ player = NodePath("..")
 mouse = NodePath("../Mouse_componet")
 
 [node name="Camera3D" type="Camera3D" parent="CameraController" unique_id=1995822057]
+
+[node name="BulletRayCast3D" type="RayCast3D" parent="CameraController/Camera3D" unique_id=629955908]
+transform = Transform3D(1, 0, 0, 0, -4.371139e-08, -1, 0, 1, -4.371139e-08, 0, 0, 0)
+target_position = Vector3(0, -999, 0)
+
+[node name="ViewModel" type="Node3D" parent="CameraController/Camera3D" unique_id=1358912245]
+
+[node name="WeaponManager" parent="." unique_id=1029130604 node_paths=PackedStringArray("player", "bullet_raycast", "view_model_container") instance=ExtResource("4_wovy8")]
+player = NodePath("..")
+bullet_raycast = NodePath("../CameraController/Camera3D/BulletRayCast3D")
+view_model_container = NodePath("../CameraController/Camera3D/ViewModel")
 
 [node name="Mouse_componet" type="Node" parent="." unique_id=185763437]
 script = ExtResource("2_0bljt")

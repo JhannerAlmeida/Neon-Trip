@@ -1,0 +1,7 @@
+[gd_resource type="Resource" script_class="WeaponResource" format=3 uid="uid://v2d3qru25pl2"]
+
+[ext_resource type="Script" uid="uid://cqba76bgkj5nc" path="res://player/weapon_manager/weapon_resource.gd" id="1_twurq"]
+
+[resource]
+script = ExtResource("1_twurq")
+metadata/_custom_type_script = "uid://cqba76bgkj5nc"
