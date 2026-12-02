@@ -1,5 +1,2 @@
 res://addons/schematic/editor/sc_widgets.gd
-res://player/weapon_manager/weapon_manager.gd
-res://player/weapon_manager/weapon_manager.tscn
-res://player/player_controller.tscn
-res://player/weapon_manager/weapon_resource.gd
+res://levels/test_lv.tscn

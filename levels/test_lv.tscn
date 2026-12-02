@@ -5,6 +5,8 @@
 [ext_resource type="PackedScene" uid="uid://cj7ivqigyaaap" path="res://scenes/tree.tscn" id="3_n8qfj"]
 [ext_resource type="PackedScene" uid="uid://c5a3wwdxjx2fh" path="res://scenes/table.tscn" id="4_n0s2a"]
 [ext_resource type="PackedScene" uid="uid://dmmcwdg25yeit" path="res://scenes/pc.tscn" id="6_7rjs8"]
+[ext_resource type="PackedScene" uid="uid://diqluvmxkpuvj" path="res://scenes/guns/shotgun.tscn" id="6_fjjrh"]
+[ext_resource type="PackedScene" uid="uid://bc5buhpbw5nko" path="res://scenes/guns/revolver.tscn" id="7_ry0p8"]
 
 [sub_resource type="ProceduralSkyMaterial" id="ProceduralSkyMaterial_h7tas"]
 
@@ -76,3 +78,9 @@ transform = Transform3D(0.41407958, 0, -0.28024653, 0, 0.5, 0, 0.28024653, 0, 0.
 
 [node name="pc2" parent="table" unique_id=2062134545 instance=ExtResource("6_7rjs8")]
 transform = Transform3D(-0.5, 0, 2.9802322e-08, 0, 0.5, 0, -2.9802322e-08, 0, -0.5, 0, 1.4135561, 0)
+
+[node name="Shotgun" parent="." unique_id=1501219393 instance=ExtResource("6_fjjrh")]
+transform = Transform3D(0.5, 0, 0, 0, -2.1855694e-08, -0.5, 0, 0.5, -2.1855694e-08, 3.2914388, 1.1, 4.202743)
+
+[node name="revolver" parent="." unique_id=976830310 instance=ExtResource("7_ry0p8")]
+transform = Transform3D(1.1924881e-09, 0.1, 0, -0.1, 1.1924881e-09, 0, 0, 0, 0.1, 3.872, 1.1, 2.578)
